@@ -5,7 +5,11 @@
 {% block content %}
     <div class="grid grid-cols-5 gap-6">
         <div class="col-span-3">
-            <img src="{{ item.image.url }}" class="w-full h-full object-cover rounded-xl">
+            {% if item.image %}
+                <img src="{{ item.image.url }}" class="w-full h-full object-cover rounded-xl">
+            {% else %}
+                <div class="w-full h-full min-h-96 bg-gray-200 flex items-center justify-center text-gray-500 rounded-xl">No image</div>
+            {% endif %}
         </div>
 
         <div class="col-span-2 p-6 bg-gray-100 rounded-xl">
@@ -40,7 +44,11 @@
                 <div >
                     <a href="{% url 'item:detail' item.id %}">
                         <div>
-                          <img src="{{item.image.url}}" style="width: 300px; height: 200px; object-fit: cover;">
+                          {% if item.image %}
+                            <img src="{{item.image.url}}" style="width: 300px; height: 200px; object-fit: cover;">
+                          {% else %}
+                            <div class="bg-gray-200 flex items-center justify-center text-gray-500" style="width: 300px; height: 200px;">No image</div>
+                          {% endif %}
                         </div>
                 
                         <div class="p-6 bg-white rounded-b-xl">

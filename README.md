@@ -31,11 +31,11 @@ marketplace_django/
 
 ## Requirements
 
-- Python 3.10+
-- Django 5.2+
+- Python 3.9+
+- Django 4.2+
 - Pillow, required by Django image uploads
 
-There is not currently a `requirements.txt` file in this repository, so install the dependencies manually for now.
+Install the project dependencies from `requirements.txt`.
 
 ## Getting Started
 
@@ -56,7 +56,7 @@ source .venv/bin/activate
 Install dependencies:
 
 ```bash
-pip install "Django>=5.2,<6.0" Pillow
+pip install -r requirements.txt
 ```
 
 Apply database migrations:
@@ -93,6 +93,7 @@ http://127.0.0.1:8000/
 - `/dashboard/` - View your listings
 - `/signup/` - Create an account
 - `/login/` - Log in
+- `/logout/` - Log out
 - `/admin/` - Django admin
 
 ## Development Notes
@@ -108,8 +109,6 @@ Before deploying, move secrets into environment variables, set `DEBUG = False`, 
 
 ## Known TODOs
 
-- Add a `requirements.txt` or `pyproject.toml` so dependencies are reproducible
-- Finish or remove the `conversation` app; `conversation/models.py` is currently incomplete
-- Add logout routing and wire the Inbox/Contact seller buttons to real views
+- Build views and templates for the conversation inbox and seller contact flow
 - Add tests for item creation, search, dashboard permissions, and authentication flows
 - Improve production settings for static files, media files, secrets, and allowed hosts
